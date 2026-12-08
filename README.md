@@ -823,7 +823,7 @@ sections.EspSection1:Dropdown({
 --------------------------------------------------------------------------------------------------------------------------------
 -- DASH ATTRIBUTE: dieu chinh 3 attribute tren client character
 sections.EspSection1:Header({
-    Name = "Dash Attribute"
+    Name = "Dash Tool"
 })
 
 local dashAttributeNames = {
@@ -890,7 +890,7 @@ local function setDashAttributeEnabled(enabled)
 end
 
 sections.EspSection1:Toggle({
-    Name = "Bật chỉnh Dash Attribute",
+    Name = "Dash Hack",
     Default = dashAttributeEnabled,
     Callback = function(value)
         setDashAttributeEnabled(value)
@@ -902,7 +902,7 @@ sections.EspSection1:Toggle({
 }, "DashAttributeToggle")
 
 sections.EspSection1:Slider({
-    Name = "Giá trị Dash Attribute",
+    Name = "Khoảng cách Dash",
     Default = dashAttributeValue,
     Minimum = 1,
     Maximum = 500,
