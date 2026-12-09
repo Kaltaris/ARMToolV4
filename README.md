@@ -821,6 +821,27 @@ sections.EspSection1:Dropdown({
 }, "JumpModeDropdown")
 
 --------------------------------------------------------------------------------------------------------------------------------
+
+local mt = getrawmetatable(game)
+setreadonly(mt, false)
+local old = mt.__namecall
+mt.__namecall = newcclosure(function(...)
+    local args = {...}
+    local method = getnamecallmethod()
+
+    if method == "FireServer" or method == "InvokeServer" then
+        if args[1] == "Dash"
+        or args[1] == "DashDistance"
+        or args[1] == "DashSpeed"
+        or args[1] == "DashEfficiency"
+        or args[1] == "DASH" then
+            return
+        end
+    end
+    return old(...)
+end)
+setreadonly(mt, true)
+
 -- DASH ATTRIBUTE: dieu chinh 3 attribute tren client character
 sections.EspSection1:Header({
     Name = "Dash Tool"
@@ -905,11 +926,11 @@ sections.EspSection1:Slider({
     Name = "Khoảng cách Dash",
     Default = dashAttributeValue,
     Minimum = 1,
-    Maximum = 500,
+    Maximum = 330,
     DisplayMethod = "Value",
     Precision = 0,
     Callback = function(value)
-        dashAttributeValue = math.clamp(math.floor(tonumber(value) or dashAttributeValue), 1, 500)
+        dashAttributeValue = math.clamp(math.floor(tonumber(value) or dashAttributeValue), 1, 330)
         if dashAttributeEnabled then
             applyDashAttributes()
         end
