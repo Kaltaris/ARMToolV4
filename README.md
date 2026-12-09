@@ -2,38 +2,13 @@
 -- =========================================
 -- UI CLEANUP: XÓA GIAO DIỆN CŨ KHI RUN LẠI
 -- =========================================
--- XÓA BẢNG ĐIỀU KHIỂN CŨ
-local CoreGui = game:GetService("CoreGui")
-local PlayerGui = game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
 
-local function RemoveOldControlUI()
-    for _, root in ipairs({CoreGui, PlayerGui}) do
-        for _, obj in ipairs(root:GetDescendants()) do
-            if obj:IsA("TextLabel") or obj:IsA("TextButton") then
-                if obj.Text:find("Universal Armless Tool", 1, true) then
-                    local gui = obj
-                    while gui and not gui:IsA("ScreenGui") do
-                        gui = gui.Parent
-                    end
-
-                    if gui then
-                        gui:Destroy()
-                        print("[UI] Đã xóa bảng điều khiển cũ")
-                    end
-                end
-            end
-        end
-    end
-end
-
-RemoveOldControlUI()
-task.wait(0.3)
 -- =========================================
 -- TIẾP TỤC KHỞI TẠO MACLIB Ở ĐÂY
 -- =========================================
 
 local MacLib = loadstring(game:HttpGet("https://github.com/biggaboy212/Maclib/releases/latest/download/maclib.txt"))()
-local oldGuiSnapshot = GetGuiSnapshot()
+
 local Window = MacLib:Window({
 	Title = "Universal Armless Tool",
 	Subtitle = "Copy by Kaltaris.",
@@ -45,15 +20,7 @@ local Window = MacLib:Window({
 	AcrylicBlur = true,
 })
 -----------------------------------------------------------------
-task.wait(0.5)
 
-for _, root in ipairs({CoreGui, PlayerGui}) do
-    for _, obj in ipairs(root:GetChildren()) do
-        if obj:IsA("ScreenGui") and not oldGuiSnapshot[obj] then
-            env.OldMacLibUI = obj
-        end
-    end
-end
 -------------------------------------------------------------------------
 local globalSettings = {
 	UIBlurToggle = Window:GlobalSetting({
