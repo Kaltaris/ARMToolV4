@@ -1,3 +1,43 @@
+
+-- =========================================
+-- UI CLEANUP: XÓA GIAO DIỆN CŨ KHI RUN LẠI
+-- =========================================
+
+local Players = game:GetService("Players")
+local CoreGui = game:GetService("CoreGui")
+local LocalPlayer = Players.LocalPlayer
+
+local UI_NAME = "UniversalArmlessTool"
+
+local function RemoveOldUI()
+    -- Xóa UI trong PlayerGui
+    local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
+
+    for _, gui in ipairs(PlayerGui:GetChildren()) do
+        if gui.Name == UI_NAME
+        or gui.Name == "MainUI" then
+            gui:Destroy()
+        end
+    end
+
+    -- Xóa UI cũ trong CoreGui nếu có
+    for _, gui in ipairs(CoreGui:GetChildren()) do
+        if gui.Name == UI_NAME
+        or gui.Name == "MainUI" then
+            gui:Destroy()
+        end
+    end
+end
+
+-- Dọn UI trước khi tạo mới
+RemoveOldUI()
+
+task.wait(0.2)
+
+-- =========================================
+-- TIẾP TỤC KHỞI TẠO MACLIB Ở ĐÂY
+-- =========================================
+
 local MacLib = loadstring(game:HttpGet("https://github.com/biggaboy212/Maclib/releases/latest/download/maclib.txt"))()
 
 local Window = MacLib:Window({
