@@ -1,12 +1,3 @@
-
--- =========================================
--- UI CLEANUP: XÓA GIAO DIỆN CŨ KHI RUN LẠI
--- =========================================
-
--- =========================================
--- TIẾP TỤC KHỞI TẠO MACLIB Ở ĐÂY
--- =========================================
-
 local MacLib = loadstring(game:HttpGet("https://github.com/biggaboy212/Maclib/releases/latest/download/maclib.txt"))()
 
 local Window = MacLib:Window({
@@ -19,9 +10,7 @@ local Window = MacLib:Window({
 	Keybind = Enum.KeyCode.RightControl,
 	AcrylicBlur = true,
 })
------------------------------------------------------------------
 
--------------------------------------------------------------------------
 local globalSettings = {
 	UIBlurToggle = Window:GlobalSetting({
 		Name = "Làm mờ giao diện người dùng",
