@@ -705,11 +705,11 @@ sections.EspSection1:Slider({
     Name = "Tốc Độ Speed",
     Default = speedValue,
     Minimum = 50,
-    Maximum = 7000, -- Đã tăng maximum lên 7000
+    Maximum = 5000, -- Đã tăng maximum lên 5000
     DisplayMethod = "Value",
     Precision = 0,
     Callback = function(Value)
-        speedValue = math.clamp(tonumber(Value) or speedValue, 50, 7000)
+        speedValue = math.clamp(tonumber(Value) or speedValue, 50, 5000)
         SaveConfig()
     end
 }, "SpeedSlider")
