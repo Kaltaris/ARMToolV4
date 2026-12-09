@@ -1169,7 +1169,7 @@ local UserSettings = UserSettings()
 local GameSettings = UserSettings.GameSettings
 
 -- Unlock Camera Distance Toggle
-sections.Esp2Section1:Toggle({
+sections.EspSection1:Toggle({
     Name = "Mở Giới Hạn Camera",
     Default = true,
     Callback = function(Value)
@@ -1204,6 +1204,7 @@ sections.Esp2Section1:Toggle({
         })
     end
 }, "UnlockCamDistToggle")
+
 
 -----------------------------------------------------------------------------------------------------------------------------
 
