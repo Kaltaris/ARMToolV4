@@ -2,44 +2,38 @@
 -- =========================================
 -- UI CLEANUP: XÓA GIAO DIỆN CŨ KHI RUN LẠI
 -- =========================================
+-- Xóa bảng MacLib từ lần chạy trước
+local env = getgenv()
 
-local Players = game:GetService("Players")
-local CoreGui = game:GetService("CoreGui")
-local LocalPlayer = Players.LocalPlayer
-
-local UI_NAME = "UniversalArmlessTool"
-
-local function RemoveOldUI()
-    -- Xóa UI trong PlayerGui
-    local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
-
-    for _, gui in ipairs(PlayerGui:GetChildren()) do
-        if gui.Name == UI_NAME
-        or gui.Name == "MainUI" then
-            gui:Destroy()
-        end
-    end
-
-    -- Xóa UI cũ trong CoreGui nếu có
-    for _, gui in ipairs(CoreGui:GetChildren()) do
-        if gui.Name == UI_NAME
-        or gui.Name == "MainUI" then
-            gui:Destroy()
-        end
-    end
+if env.OldMacLibUI then
+    pcall(function()
+        env.OldMacLibUI:Destroy()
+    end)
+    env.OldMacLibUI = nil
 end
 
--- Dọn UI trước khi tạo mới
-RemoveOldUI()
+local CoreGui = game:GetService("CoreGui")
+local PlayerGui = game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
 
-task.wait(0.2)
+local function GetGuiSnapshot()
+    local list = {}
 
+    for _, root in ipairs({CoreGui, PlayerGui}) do
+        for _, obj in ipairs(root:GetChildren()) do
+            if obj:IsA("ScreenGui") then
+                list[obj] = true
+            end
+        end
+    end
+
+    return list
+end
 -- =========================================
 -- TIẾP TỤC KHỞI TẠO MACLIB Ở ĐÂY
 -- =========================================
 
 local MacLib = loadstring(game:HttpGet("https://github.com/biggaboy212/Maclib/releases/latest/download/maclib.txt"))()
-
+local oldGuiSnapshot = GetGuiSnapshot()
 local Window = MacLib:Window({
 	Title = "Universal Armless Tool",
 	Subtitle = "Copy by Kaltaris.",
@@ -50,7 +44,17 @@ local Window = MacLib:Window({
 	Keybind = Enum.KeyCode.RightControl,
 	AcrylicBlur = true,
 })
+-----------------------------------------------------------------
+task.wait(0.5)
 
+for _, root in ipairs({CoreGui, PlayerGui}) do
+    for _, obj in ipairs(root:GetChildren()) do
+        if obj:IsA("ScreenGui") and not oldGuiSnapshot[obj] then
+            env.OldMacLibUI = obj
+        end
+    end
+end
+-------------------------------------------------------------------------
 local globalSettings = {
 	UIBlurToggle = Window:GlobalSetting({
 		Name = "Làm mờ giao diện người dùng",
