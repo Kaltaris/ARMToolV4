@@ -2,32 +2,32 @@
 -- =========================================
 -- UI CLEANUP: XÓA GIAO DIỆN CŨ KHI RUN LẠI
 -- =========================================
--- Xóa bảng MacLib từ lần chạy trước
-local env = getgenv()
-
-if env.OldMacLibUI then
-    pcall(function()
-        env.OldMacLibUI:Destroy()
-    end)
-    env.OldMacLibUI = nil
-end
-
+-- XÓA BẢNG ĐIỀU KHIỂN CŨ
 local CoreGui = game:GetService("CoreGui")
 local PlayerGui = game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
 
-local function GetGuiSnapshot()
-    local list = {}
-
+local function RemoveOldControlUI()
     for _, root in ipairs({CoreGui, PlayerGui}) do
-        for _, obj in ipairs(root:GetChildren()) do
-            if obj:IsA("ScreenGui") then
-                list[obj] = true
+        for _, obj in ipairs(root:GetDescendants()) do
+            if obj:IsA("TextLabel") or obj:IsA("TextButton") then
+                if obj.Text:find("Universal Armless Tool", 1, true) then
+                    local gui = obj
+                    while gui and not gui:IsA("ScreenGui") do
+                        gui = gui.Parent
+                    end
+
+                    if gui then
+                        gui:Destroy()
+                        print("[UI] Đã xóa bảng điều khiển cũ")
+                    end
+                end
             end
         end
     end
-
-    return list
 end
+
+RemoveOldControlUI()
+task.wait(0.3)
 -- =========================================
 -- TIẾP TỤC KHỞI TẠO MACLIB Ở ĐÂY
 -- =========================================
